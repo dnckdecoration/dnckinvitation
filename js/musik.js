@@ -28,7 +28,7 @@
       if (b.indexOf('bawaan:') === 0) {
         sumber = b.slice(7); if (!LAGU[sumber]) { main = false; return; } const A = G.AudioContext || G.webkitAudioContext; if (!A) { main = false; return; }
         if (!ctx) { ctx = new A(); keluar = ctx.createGain(); const gema = ctx.createDelay(1), g = ctx.createGain(); gema.delayTime.value = .31; g.gain.value = .26; keluar.connect(ctx.destination); keluar.connect(gema); gema.connect(g); g.connect(gema); g.connect(ctx.destination); }
-        ctx.resume(); keluar.gain.value = .9; i = 0; t = ctx.currentTime + .08; jadwal(); jam = setInterval(jadwal, 400);
+        ctx.resume(); keluar.gain.cancelScheduledValues(ctx.currentTime); keluar.gain.setValueAtTime(.9, ctx.currentTime); i = 0; t = ctx.currentTime + .08; jadwal(); jam = setInterval(jadwal, 400);
       } else { audio = audio || new Audio(); audio.loop = true; audio.src = b; audio.volume = .7; audio.play().catch(() => { main = false; kabari(); }); }
       kabari();
     },

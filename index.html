@@ -1,42 +1,46 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="id" data-tema="terang">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DNCK INVITATION</title>
-<meta name="description" content="Undangan digital dari DNCK DECORATION, Ngantang, Malang. 30 tema untuk wedding, lamaran, ulang tahun, pitonan, dan acara umum.">
-<meta name="theme-color" content="#C8326B">
-<meta property="og:title" content="DNCK INVITATION: undangan digital">
-<meta property="og:description" content="30 tema, 4 pilihan warna. Buka contohnya dulu, pesan kalau sudah cocok.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="aset/sampul/katalog.jpg">
-<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="aset/ikon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" href="aset/font/baloo-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="aset/font/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="aset/font/nunito-800.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var m=JSON.parse(localStorage.getItem('dnck:mode'));if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
-<link rel="stylesheet" href="css/font.css">
-<link rel="stylesheet" href="css/app.css">
+<meta name="description" content="Undangan pernikahan digital DNCK INVITATION: katalog tema, pemesanan, editor lengkap, RSVP, dan laporan.">
+<link rel="stylesheet" href="css/huruf.css">
 <link rel="stylesheet" href="css/undangan.css">
+<link rel="stylesheet" href="css/mesin.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/app.css">
 </head>
-<body>
-<div id="app"><div class="wadah" style="padding:80px 20px"><div class="tunggu" style="height:220px"></div></div></div>
-<div id="lapis"></div>
-<div id="pesan" class="pesan" aria-live="polite"></div>
-<noscript>Aktifkan JavaScript untuk membuka halaman ini.</noscript>
+<body data-tampil="home">
+<div id="v-home"></div>
+<div id="v-panel" hidden></div>
+<div id="v-tamu" hidden></div>
+<div id="v-editor" hidden>
+<header class="atasan">
+  <a class="logo" href="#" id="logo" aria-label="Kembali ke panel"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><rect x="1" y="5" width="28" height="20" rx="5" fill="#111"/><path d="M2 8l13 9 13-9" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round"/></svg><span>Panel</span></a>
+  <span class="simpan" id="simpan" role="status">Contoh</span>
+  <div class="kanan"><button type="button" class="bt" data-a="urung" id="urung" aria-label="Urungkan"></button><button type="button" class="bt" data-a="ulang" id="ulang" aria-label="Ulangi"></button><button type="button" class="bt utama" data-a="lihat" id="lihat">Lihat</button></div>
+</header>
+<main class="kerja">
+  <section class="panel" id="panel" aria-label="Panel editor"><nav class="tab" id="tab" aria-label="Menu editor"></nav><div class="isi" id="isi"></div></section>
+  <section class="panggung" aria-label="Pratinjau undangan"><div class="ponsel"><div class="layar" id="layar" tabindex="-1"></div></div><div class="alat" id="alat" role="toolbar" aria-label="Alat bagian"></div></section>
+</main>
+<div class="penuh" id="penuh" hidden role="dialog" aria-modal="true" aria-label="Tampilan tamu"><div class="kotak" id="kotak"></div><button type="button" class="bt tutupx" data-a="tutupLihat">Tutup</button></div>
+<div class="roti" id="roti" role="status" hidden></div>
+<input type="file" id="berkas" hidden>
+</div>
 <script src="js/config.js"></script>
 <script src="js/ikon.js"></script>
-<script src="js/tema.js"></script>
+<script src="js/ikon2.js"></script>
 <script src="js/musik.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/huruf.js"></script>
+<script src="js/tema2.js"></script>
 <script src="js/undangan.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/mock.js"></script>
 <script src="js/api.js"></script>
-<script src="js/ui.js"></script>
 <script src="js/app.js"></script>
-<script src="js/katalog.js"></script>
-<script src="js/klien.js"></script>
-<script src="js/admin.js"></script>
-<script>App.mulai()</script>
+<script src="js/panel.js"></script>
 </body>
 </html>
