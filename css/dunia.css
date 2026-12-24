@@ -1,0 +1,62 @@
+/* Tema Game: dunia interaktif. Gambar dibuat dengan kode (js/dunia.js), warna mengikuti palet tema. */
+.dn-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dn-sampul{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tm-dunia .j-sampul{min-height:100%;overflow:hidden}
+.tm-dunia .j-sampul::after{content:'';display:block;flex:0 0 300px}
+.tm-dunia .j-sampul .lb0{flex:1 1 auto;justify-content:flex-start;padding:46px 20px 0;gap:12px}
+.tm-dunia .j-sampul .bwh{width:100%;background:color-mix(in srgb,var(--lt) 72%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border:3px solid var(--tp);border-radius:24px;padding:18px 14px 16px;box-shadow:0 6px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;gap:12px}
+.tm-dunia .j-sampul .nama .np{--z:58px}.tm-dunia .j-sampul .nama .dan{--z:30px}
+.tm-dunia .j-sampul .tb.bk{animation:dn-denyut 1.8s ease-in-out infinite}
+/* tokoh */
+.dn-tokoh{--h:290px;position:absolute;left:50%;bottom:0;height:290px;display:flex;align-items:flex-end;justify-content:center;gap:var(--tj,0px);transform:translate(calc(-50% + var(--tx,0%)),var(--ty,0px)) scale(var(--ts,1));transform-origin:50% 100%;z-index:2}
+.dn-tk{height:var(--h,100px);width:calc(var(--h,100px)*.4762);overflow:visible;flex:none;margin:0 -10px;transform-origin:50% 100%}
+.dn-a .dn-tk{animation:dn-goyang 3.2s ease-in-out infinite;--r:2deg}.dn-b .dn-tk{animation:dn-goyang 3.2s ease-in-out -1.6s infinite;--r:-2deg}
+.dn-mt{transform-box:fill-box;transform-origin:50% 50%;animation:dn-kedip 5s infinite}
+.dn-prop{position:absolute;z-index:1;width:calc(56px*var(--s,1));height:calc(56px*var(--s,1));transform:translate(-50%,-50%);animation:dn-melayang 5s ease-in-out infinite;pointer-events:none}
+.dn-prop svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.dn-prop:nth-of-type(2n){animation-delay:-2s}.dn-prop:nth-of-type(3n){animation-delay:-3.4s}
+.sunting .dn-prop.ed,.sunting .dn-tokoh{pointer-events:auto;cursor:grab;touch-action:none}.sunting .dn-prop.ed{z-index:5}.sunting .dn-tokoh{z-index:4}.sunting .dn-prop.ed.pilih{outline:2.5px dashed #fff;outline-offset:3px;filter:drop-shadow(0 0 4px #000)}
+.sunting .dn-tokoh:hover{outline:2px dashed rgba(255,255,255,.7);outline-offset:-4px}
+/* animasi pemandangan */
+.dn-aw{animation:dn-aw 28s ease-in-out infinite alternate}.dn-ay{animation:dn-ay 4.5s ease-in-out infinite alternate}.dn-kl{animation:dn-kl 3.4s ease-in-out infinite}.dn-jt{animation:dn-jt 9s linear infinite}.dn-om{animation:dn-om 7s ease-in-out infinite alternate}
+@keyframes dn-aw{to{translate:34px 0}}@keyframes dn-ay{to{translate:0 -9px}}@keyframes dn-kl{50%{opacity:.25}}@keyframes dn-jt{to{translate:14px 90px;opacity:0}}@keyframes dn-om{to{translate:22px 0}}
+@keyframes dn-goyang{50%{transform:translateY(-4px) rotate(var(--r,0deg))}}@keyframes dn-kedip{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes dn-melayang{50%{transform:translate(-50%,calc(-50% - 7px))}}@keyframes dn-denyut{50%{transform:scale(1.05)}}
+@keyframes dn-pop{40%{transform:scale(1.35)}}@keyframes dn-ping{0%{box-shadow:0 0 0 0 rgba(255,214,107,.8)}100%{box-shadow:0 0 0 16px rgba(255,214,107,0)}}
+/* bagian biasa */
+.tm-dunia .bg:not(.j-sampul) .lb0{padding-top:118px;padding-bottom:104px}
+.tm-dunia .bg:not(.j-sampul){overflow:hidden}
+.dn-lencana{position:absolute;z-index:3;top:62px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);padding:6px 14px;border-radius:999px;background:var(--tb);color:var(--tt);border:3px solid var(--tp);box-shadow:0 4px 0 rgba(0,0,0,.25);font:700 13px/1.2 var(--fi),sans-serif;white-space:nowrap}
+.dn-lencana b{letter-spacing:.08em}.dn-lencana span{overflow:hidden;text-overflow:ellipsis}.dn-lencana small{font-size:12px;opacity:.85}
+.dn-tanah{position:absolute;z-index:1;left:0;bottom:0;width:100%;height:60px;pointer-events:none;display:block}
+.tm-dunia h2.jd{--z:36px;line-height:1.12;text-shadow:0 2px 0 color-mix(in srgb,var(--ak) 28%,transparent)}
+.tm-dunia .tb{border-radius:16px;border:3px solid rgba(0,0,0,.28);box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .12s,box-shadow .12s}.tm-dunia .tb:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.tm-dunia .tb.tp{border:3px solid var(--tp);box-shadow:0 4px 0 color-mix(in srgb,var(--tp) 55%,transparent)}
+.tm-dunia .kr,.tm-dunia .hm div,.tm-dunia .uc div,.tm-dunia .ct article>div,.tm-dunia .klg>div{border:3px solid var(--tp);border-radius:20px;box-shadow:0 5px 0 color-mix(in srgb,var(--tp) 55%,transparent)}
+.tm-dunia .kaca{border:4px solid var(--tp);box-shadow:0 5px 0 color-mix(in srgb,var(--tp) 55%,transparent)}.tm-dunia .bt-polaroid .kaca{border:0;box-shadow:none}
+.tm-dunia .fm input,.tm-dunia .fm textarea,.tm-dunia .fm select,.tm-dunia .hd button{border-radius:14px;border-width:3px}
+.tm-dunia .batas{display:none}
+/* HUD */
+.dn-hud{position:absolute;z-index:40;top:8px;left:8px;right:8px;display:flex;align-items:center;gap:7px;pointer-events:none;color:#fff;font:700 13px/1 var(--fi),sans-serif}
+.dn-hud>*{pointer-events:auto}.u.dn-tutup .dn-hud{display:none}
+.dn-lv{padding:8px 11px;border-radius:12px;background:rgba(22,16,36,.82);border:2px solid rgba(255,255,255,.85);letter-spacing:.08em;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.dn-xp{flex:1;height:16px;border-radius:10px;background:rgba(22,16,36,.82);border:2px solid rgba(255,255,255,.85);overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.35)}.dn-xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFB347,#FFE27A);border-radius:8px;transition:width .15s linear}
+.dn-bt{display:flex;align-items:center;gap:4px;padding:8px 10px;border-radius:12px;background:rgba(22,16,36,.82);border:2px solid rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(0,0,0,.35)}.dn-bt .ik{stroke:#FFE27A;fill:#FFE27A}.dn-bt.pop{animation:dn-pop .5s}
+.u .dn-pb{width:46px;height:46px;border-radius:14px;border:2px solid rgba(255,255,255,.85);background:rgba(22,16,36,.82);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.35);cursor:pointer}
+.dn-pb:active{transform:translateY(2px)}
+/* peta dunia */
+.dn-peta{position:absolute;inset:0;z-index:70;overflow:hidden;background:#111;animation:dn-masuk .25s ease-out;color:#fff}
+@keyframes dn-masuk{from{opacity:0;transform:scale(1.04)}}
+.dn-pbg,.dn-pkaca,.dn-pjl{position:absolute;inset:0;width:100%;height:100%}.dn-pbg .dn-svg{position:absolute}
+.dn-pkaca{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.08) 40%,rgba(0,0,0,.4))}
+.dn-pjd{position:absolute;top:16px;left:0;right:0;margin:0;text-align:center;font:700 19px/1.2 var(--fj),serif;letter-spacing:.24em;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.u .dn-tutupp{position:absolute;z-index:3;top:6px;right:8px;width:46px;height:46px;border-radius:14px;border:2px solid rgba(255,255,255,.85);background:rgba(22,16,36,.82);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.u .dn-nd{position:absolute;z-index:2;display:flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:#fff;font:700 12px/1.15 var(--fi),sans-serif;cursor:pointer;white-space:nowrap}
+.u .dn-nd.ki{transform:translate(-22px,-50%);flex-direction:row}.u .dn-nd.ka{transform:translate(calc(-100% + 22px),-50%);flex-direction:row-reverse}
+.dn-nd i{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:#1B1B2A;border:3px solid #1B1B2A;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.dn-nd span{padding:4px 9px;border-radius:9px;background:rgba(22,16,36,.86);max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.dn-nd.sdh i{background:#7BE0A4}.dn-nd.skr i{background:#FFD66B;animation:dn-ping 1.5s infinite}
+.dn-pdua{--h:84px;position:absolute;z-index:1;height:84px;display:flex;align-items:flex-end;transform:translate(-50%,-100%) translateY(-34px);pointer-events:none}.dn-pdua .dn-tk{margin:0 -8px;animation:dn-goyang 2.4s ease-in-out infinite;--r:0deg}
+@media(prefers-reduced-motion:reduce){.dn-aw,.dn-ay,.dn-kl,.dn-jt,.dn-om,.dn-tk,.dn-mt,.dn-prop,.tm-dunia .tb.bk,.dn-nd.skr i,.dn-peta{animation:none!important}}
+/* di editor, stiker dan tokoh harus bisa diraih meski ada teks di atasnya */
+.tm-dunia .j-sampul .lb0{pointer-events:none}.tm-dunia .j-sampul .lb0>*{pointer-events:auto}

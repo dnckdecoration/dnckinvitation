@@ -125,3 +125,6 @@ html[data-tema=gelap] .lencana.menunggu{background:#4A3A10;color:#FFE19A}html[da
 
 @media(max-width:700px){.tbl-kartu thead{display:none}.tbl-kartu,.tbl-kartu tbody,.tbl-kartu tr,.tbl-kartu td{display:block;width:100%}.tbl-kartu tr{padding:10px 4px;border-bottom:1px solid var(--garis)}.tbl-kartu td{border:0;padding:4px 12px;display:flex;gap:10px;justify-content:space-between;align-items:center}.tbl-kartu td::before{content:attr(data-l);color:var(--rd);font-size:12px;font-weight:600;min-width:64px}.tbl-kartu td[data-l=""]::before{display:none}.tbl-kartu td:first-child{display:block}.tbl-kartu td:first-child::before{display:none}.tbl-kartu td:last-child{display:block}.tbl-kartu tr:hover td{background:none}}
 .kd .hg{margin-top:auto}
+.kd .lab.tb2{left:10px;right:auto;top:42px;background:#FFD66B;color:#2B2000}
+.sw3{display:flex;gap:8px;margin:2px 0 6px}.sw3 span{display:flex;border-radius:9px;overflow:hidden;border:1.5px solid rgba(0,0,0,.18)}.sw3 i{display:block;width:12px;height:16px}
+.tabs{flex-wrap:wrap}
