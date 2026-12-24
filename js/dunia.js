@@ -60,9 +60,12 @@
   };
   const KUNCI = Object.keys(ADEGAN);
   /** Satu adegan penuh sebagai SVG. */
-  function adegan(kind, p, o = {}) {
+  function adeganIsi(kind, p, o = {}) {
     const A = ADEGAN[kind] || ADEGAN.taman, mm = A.malam || !!o.malam, c = warna(p, mm), id = 'dg' + (++uid);
-    return `<svg class="dn-svg" viewBox="0 0 400 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.l1}"/><stop offset=".62" stop-color="${c.l2}"/></linearGradient></defs><rect width="400" height="720" fill="url(#${id})"/>${!A.malam && o.malam ? `${bintang(44, 21, c.tk, 340)}${bulan(310, 120, 22, c.mt)}` : ''}${A.f(c)}</svg>`;
+    return { c, mm, A, svg: `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.l1}"/><stop offset=".62" stop-color="${c.l2}"/></linearGradient></defs><rect width="400" height="720" fill="url(#${id})"/>${!A.malam && o.malam ? `${bintang(44, 21, c.tk, 340)}${bulan(310, 120, 22, c.mt)}` : ''}${A.f(c)}` };
+  }
+  function adegan(kind, p, o = {}) {
+    return `<svg class="dn-svg" viewBox="0 0 400 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${adeganIsi(kind, p, o).svg}</svg>`;
   }
   /** Potongan tanah kecil di tepi bawah tiap bagian. Warna pakai variabel bagian supaya cocok dengan latar apa pun. */
   function tanah(kind, n) {
@@ -201,5 +204,5 @@
     return () => lepas.forEach((f) => f());
   }
 
-  G.Dunia = { ADEGAN, KUNCI, PROP, GAYA_W, GAYA_P, RAMBUT_W, RAMBUT_P, AKS, KULIT, RAMBUTW, BAJU, MISI, adegan, tokoh, svgT, warna, data, hiasB, malamD, pasang, petaHtml, dunPROP, palet, aktifB, nmMisi, mix };
+  G.Dunia = { ADEGAN, KUNCI, PROP, GAYA_W, GAYA_P, RAMBUT_W, RAMBUT_P, AKS, KULIT, RAMBUTW, BAJU, MISI, adegan, adeganIsi, tokoh, svgT, warna, data, hiasB, malamD, pasang, petaHtml, dunPROP, palet, aktifB, nmMisi, mix, H: { bukit, bintang, awan, bulan, pohon, cemara, palem, lentera, bunga, rumput, kunang, sakura, rnd } };
 })(window);
